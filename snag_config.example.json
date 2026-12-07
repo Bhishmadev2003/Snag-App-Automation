@@ -1,0 +1,102 @@
+{
+  "browser_channel": "chrome",
+  "headless": false,
+  "default_timeout_ms": 15000,
+  "work_dir": "work/snag_migration",
+  "chrome_profile_dir": "work/snag_migration/chrome-profile",
+  "skip_empty_fields": true,
+
+  "flat_ids": [
+    "A-101",
+    "A-102"
+  ],
+  "flat_ids_file": "",
+
+  "old_app": {
+    "base_url": "https://orchard-amritaya.netlify.app/",
+    "login_url": "https://orchard-amritaya.netlify.app/",
+    "start_url": "https://orchard-amritaya.netlify.app/",
+
+    "flat_url_template": "",
+
+    "selectors": {
+      "flat_search_input": "input[placeholder='Search flat']",
+      "flat_search_key": "Enter",
+      "flat_search_result": "text={flat_id}",
+      "after_search_wait_ms": 1500,
+
+      "record_container": ".snag-record",
+
+      "fields": {
+        "location": ".snag-location",
+        "category": ".snag-category",
+        "description": ".snag-description",
+        "severity": ".snag-severity",
+        "status": ".snag-status"
+      },
+
+      "photo_images": "img.snag-photo",
+      "photo_links": "a.snag-photo-download",
+      "photo_download_buttons": ""
+    }
+  },
+
+  "new_app": {
+    "base_url": "https://script.google.com/a/macros/oswalgroup.net/s/AKfycbyqQuAeud16FfETr8qfyXU-d3pUeQe3WsIavdIrcFHJzhceXQTO9x--Z7thQj1FoL_G/exec",
+    "login_url": "https://script.google.com/a/macros/oswalgroup.net/s/AKfycbyqQuAeud16FfETr8qfyXU-d3pUeQe3WsIavdIrcFHJzhceXQTO9x--Z7thQj1FoL_G/exec",
+    "start_url": "https://script.google.com/a/macros/oswalgroup.net/s/AKfycbyqQuAeud16FfETr8qfyXU-d3pUeQe3WsIavdIrcFHJzhceXQTO9x--Z7thQj1FoL_G/exec",
+
+    "flat_url_template": "",
+
+    "selectors": {
+      "flat_search_input": "input[placeholder='Search flat']",
+      "flat_search_key": "Enter",
+      "flat_search_result": "text={flat_id}",
+      "after_search_wait_ms": 1500,
+
+      "add_record_button": "button:has-text('Add Snag')",
+      "after_add_record_wait_ms": 500,
+      "record_container": ".snag-form",
+
+      "fields": {
+        "location": "input[name='location']",
+        "category": {
+          "selector": "select[name='category']",
+          "type": "select"
+        },
+        "description": "textarea[name='description']",
+        "severity": {
+          "selector": "select[name='severity']",
+          "type": "select"
+        },
+        "status": {
+          "selector": "select[name='status']",
+          "type": "select"
+        }
+      },
+
+      "photo_upload_input": "input[type='file']",
+      "after_photo_upload_wait_ms": 1000,
+      "save_record_button": "",
+      "submit_button": "button:has-text('Save')",
+      "after_submit_wait_ms": 2000
+    }
+  },
+
+  "field_map": {
+    "location": "location",
+    "category": {
+      "new": "category",
+      "type": "select"
+    },
+    "description": "description",
+    "severity": {
+      "new": "severity",
+      "type": "select"
+    },
+    "status": {
+      "new": "status",
+      "type": "select"
+    }
+  }
+}

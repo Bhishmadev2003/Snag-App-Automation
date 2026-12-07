@@ -1,0 +1,149 @@
+{
+  "browser_channel": "chrome",
+  "headless": false,
+  "default_timeout_ms": 20000,
+  "work_dir": "work/snag_migration",
+  "chrome_profile_dir": "work/snag_migration/chrome-profile",
+  "skip_empty_fields": true,
+  "auto_detect_flat_ids": true,
+  "start_from_flat": "6E",
+
+  "flat_ids": [],
+  "flat_ids_file": "",
+
+  "old_app": {
+    "base_url": "https://orchard-amritaya.netlify.app/",
+    "login_url": "https://orchard-amritaya.netlify.app/",
+    "start_url": "https://orchard-amritaya.netlify.app/",
+    "flat_url_template": "",
+
+    "selectors": {
+      "auto_flat_selector": ".flat-chip",
+      "reuse_current_page": true,
+      "flat_click_timeout_ms": 20000,
+      "auto_flat_prepare_clicks": [
+        {
+          "selector": ".nav-tab:has-text('Inspection')",
+          "optional": true,
+          "wait_ms": 1000
+        },
+        {
+          "selector": "#vb-snag",
+          "optional": true,
+          "wait_ms": 1000
+        },
+        {
+          "selector": ".sub-tab:has-text('Snag List')",
+          "optional": true,
+          "wait_ms": 1000
+        }
+      ],
+      "flat_search_result": ".flat-chip:has-text('{flat_chip}')",
+      "after_search_wait_ms": 1500,
+
+      "table_header_cells": "#inspectTableHead th",
+      "table_row_selector": "#inspectTableBody tr",
+      "skip_empty_rows": true,
+      "carry_forward_fields": [
+        "location"
+      ],
+
+      "table_columns": {
+        "location": "Location",
+        "asset": "Snag Point",
+        "status": "Status",
+        "remark_1": "Remarks 1",
+        "by": "By"
+      },
+
+      "photo_images": "img",
+      "photo_links": "a[href]",
+      "photo_download_buttons": ""
+    }
+  },
+
+  "new_app": {
+    "base_url": "https://script.google.com/a/macros/oswalgroup.net/s/AKfycbyqQuAeud16FfETr8qfyXU-d3pUeQe3WsIavdIrcFHJzhceXQTO9x--Z7thQj1FoL_G/exec",
+    "login_url": "https://script.google.com/a/macros/oswalgroup.net/s/AKfycbyqQuAeud16FfETr8qfyXU-d3pUeQe3WsIavdIrcFHJzhceXQTO9x--Z7thQj1FoL_G/exec",
+    "start_url": "https://script.google.com/a/macros/oswalgroup.net/s/AKfycbyqQuAeud16FfETr8qfyXU-d3pUeQe3WsIavdIrcFHJzhceXQTO9x--Z7thQj1FoL_G/exec",
+    "frame_selectors": [
+      "#sandboxFrame",
+      "#userHtmlFrame"
+    ],
+    "flat_url_template": "",
+
+    "selectors": {
+      "reuse_current_page": true,
+      "post_navigation_wait_ms": 1500,
+      "flat_selection_steps": [
+        {
+          "selector": "#selTower",
+          "action": "select",
+          "value": "{tower}",
+          "wait_ms": 1200
+        },
+        {
+          "selector": "#selFloor",
+          "action": "select",
+          "value": "{floor}",
+          "wait_ms": 1200
+        },
+        {
+          "selector": "#selFlat",
+          "action": "select",
+          "value": "{flat}",
+          "wait_ms": 1800
+        },
+        {
+          "selector": "#secSnag",
+          "action": "click",
+          "value": "",
+          "wait_ms": 1000
+        }
+      ],
+
+      "grid_table_selector": "#snagTableWrap table",
+      "grid_header_cells": "thead th",
+      "grid_row_selector": "tbody tr",
+      "grid_wait_ms": 30000,
+      "grid_match_columns": {
+        "location": "Location",
+        "asset": "Snag Point"
+      },
+      "grid_columns": {
+        "status": "Status",
+        "remark_1": "R1 Snag Remarks"
+      },
+      "skip_existing_values": true,
+      "empty_value_placeholders": [
+        "Tap to add",
+        "Upload",
+        "Pending",
+        "N/A"
+      ],
+
+      "cell_modal_input": "#cellModalInput",
+      "cell_modal_save_button": "#btnSaveCellEdit",
+      "after_cell_update_wait_ms": 1000,
+
+      "photo_column": "Photos",
+      "photo_button_selector": "button",
+      "photo_upload_input": "#photoFileGallery",
+      "skip_existing_photos": true,
+      "existing_photo_markers": [
+        "pic",
+        "Add More"
+      ],
+      "after_photo_cell_click_wait_ms": 800,
+      "after_photo_upload_wait_ms": 2000,
+
+      "submit_button": "",
+      "after_submit_wait_ms": 2000
+    }
+  },
+
+  "field_map": {
+    "status": "status",
+    "remark_1": "remark_1"
+  }
+}
